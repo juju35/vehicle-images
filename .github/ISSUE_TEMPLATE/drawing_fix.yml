@@ -1,0 +1,27 @@
+name: Fix a car or a colour
+description: A drawing, a model name or a paint of the catalogue is wrong
+title: "[Fix] "
+labels: ["bug"]
+body:
+  - type: input
+    id: car
+    attributes:
+      label: Car
+      description: Brand and model, or the file name.
+      placeholder: renault-espace
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: upload
+    id: photos
+    attributes:
+      label: Photos
+      description: One or more photos (PNG, JPEG or WebP). They are public, hide the number plate.
+    validations:
+      required: false
+      accept: ".png,.jpg,.jpeg,.webp"
