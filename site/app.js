@@ -70,7 +70,10 @@ function showDetail() {
   const name = car.colors.find(([, h]) => h === hex)?.[0] ?? "Your own colour";
   $("paint").textContent = `${name}, #${hex.toUpperCase()}`;
   $("custom").value = `#${hex}`;
-  $("yaml").textContent = `type: custom:vehicle-card\ncar: ${car.id}\npaint: "#${hex}"`;
+  const own = hex === car.paint;
+  $("yaml").textContent = `type: custom:vehicle-card\ncar: ${car.id}${own ? "" : `\npaint: "#${hex}"`}`;
+  // The address is that of the drawing in its own paint: another one is painted on this page only
+  $("copy-url").hidden = !own;
   if ($("paints").dataset.car !== car.id) {
     $("paints").dataset.car = car.id;
     $("paints").replaceChildren(...car.colors.map(([title, h]) => {
@@ -136,17 +139,21 @@ function pickBrand(name) {
   showCars();
 }
 
-async function copy(button, text) {
+// What a button did, in its place for a moment
+function say(button, text) {
   const label = (button.dataset.label ??= button.textContent);
-  let done = "Copied";
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    done = "Copy refused";
-  }
-  button.textContent = done;
+  button.textContent = text;
   clearTimeout(button.timer);
   button.timer = setTimeout(() => { button.textContent = label; }, 1600);
+}
+
+async function copy(button, text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    say(button, "Copied");
+  } catch {
+    say(button, "Copy refused");
+  }
 }
 
 function fromHash() {
@@ -197,9 +204,11 @@ async function start() {
   $("custom").addEventListener("input", (e) => choose(car, e.target.value.slice(1)));
   $("copy-yaml").addEventListener("click", (e) => copy(e.currentTarget, $("yaml").textContent));
   $("copy-url").addEventListener("click", (e) => copy(e.currentTarget, `${CDN}cars/${car.id}.svg`));
-  $("save").addEventListener("click", async () => {
-    const [c, h] = [car, hex];
-    const url = URL.createObjectURL(new Blob([repaint(await drawing(c.id), h)], { type: "image/svg+xml" }));
+  $("save").addEventListener("click", async (e) => {
+    const [button, c, h] = [e.currentTarget, car, hex];
+    const svg = await drawing(c.id).catch(() => null);
+    if (!svg) return say(button, "Download failed");
+    const url = URL.createObjectURL(new Blob([repaint(svg, h)], { type: "image/svg+xml" }));
     make("a", { href: url, download: `${c.id}${h === c.paint ? "" : `-${h}`}.svg` }).click();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   });
