@@ -32,6 +32,8 @@ def check_drawing(path, paint):
         return
     if not root.get("viewBox"):
         yield "no viewBox"
+    if root.get("preserveAspectRatio") != "xMidYMax meet":
+        yield "preserveAspectRatio must be xMidYMax meet: the wheels stand at the bottom of the box a card gives it"
     if root.get("data-paint") != paint:
         yield f"data-paint is {root.get('data-paint')}, cars.json says {paint}"
     for node in root.iter():
