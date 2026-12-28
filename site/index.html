@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Vehicle images: your car, in its own paint</title>
+<meta name="description" content="Side-view drawings of cars in their factory paints, for Home Assistant dashboards. Find yours, try a colour and copy it.">
+<meta name="theme-color" content="#aedafe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1a44" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/roboto-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+// The theme chosen on juju35.github.io/homeassistant-projects, before the first paint
+try {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light" || theme === "dark") {
+    document.documentElement.dataset.theme = theme;
+    for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = theme === "dark" ? "#0b1a44" : "#aedafe";
+  }
+} catch {}
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#cars">Skip to the cars</a>
+<header class="bar">
+  <a class="brand" href="https://juju35.github.io/homeassistant-projects/" aria-label="juju35, Home Assistant projects"><img src="logo.svg" alt="" width="34" height="33"><img class="on-light" src="name-light.svg" alt="" width="98" height="27"><img class="on-dark" src="name-dark.svg" alt="" width="98" height="27"></a>
+  <nav aria-label="Site">
+    <a href="https://juju35.github.io/homeassistant-projects/catalog/">All projects</a>
+    <a href="https://juju35.github.io/homeassistant-projects/projects/ha-vehicle-card/">Vehicle Card</a>
+    <a href="https://juju35.github.io/homeassistant-projects/projects/ha-vehicle-panel/">Vehicle Panel</a>
+  </nav>
+  <a class="github" href="https://github.com/juju35/vehicle-images" aria-label="GitHub"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.420 2.870 8.170 6.840 9.500.5.080.66-.23.66-.5v-1.690c-2.770.6-3.360-1.340-3.360-1.340-.46-1.160-1.110-1.470-1.110-1.470-.91-.62.070-.6.070-.6 1 .070 1.530 1.030 1.530 1.030.87 1.520 2.340 1.070 2.910.83.090-.65.35-1.090.63-1.340-2.220-.25-4.550-1.110-4.550-4.920 0-1.110.38-2 1.030-2.710-.1-.25-.45-1.290.1-2.640 0 0 .84-.27 2.750 1.020.79-.22 1.650-.33 2.500-.33s1.710.11 2.500.33c1.910-1.290 2.750-1.020 2.750-1.020.55 1.350.2 2.390.1 2.640.65.71 1.030 1.600 1.030 2.710 0 3.820-2.340 4.660-4.570 4.910.36.31.69.92.69 1.850V21c0 .27.16.59.67.5C19.140 20.160 22 16.420 22 12A10 10 0 0 0 12 2"/></svg></a>
+</header>
+<main>
+  <section class="hero">
+    <h1>Your car, in its own paint</h1>
+    <p id="lead">Cars in their factory paints, drawn for Home Assistant dashboards.</p>
+    <label class="search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="q" type="search" aria-label="Search a car" placeholder="Clio, Model 3, ID. Buzz…" autocomplete="off" spellcheck="false">
+    </label>
+  </section>
+  <section class="street" aria-label="The chosen car">
+    <div class="car" id="stage"><img id="car" alt="" hidden></div>
+    <div class="missing" id="missing" hidden>
+      <strong id="missing-name"></strong>
+      <span>Ask for it with a few photos. You are told as soon as it is drawn.</span>
+      <a class="btn" id="ask" href="https://github.com/juju35/vehicle-images/issues/new?template=model_request.yml">Request this car</a>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="card" id="detail" hidden>
+      <div>
+        <h2 id="title"></h2>
+        <p class="mute" id="paint" aria-live="polite"></p>
+        <div class="paints" id="paints" role="group" aria-label="Factory paints"></div>
+        <label class="custom"><input id="custom" type="color">Any other colour</label>
+      </div>
+      <div>
+        <pre id="yaml" tabindex="0" aria-label="YAML of the card"></pre>
+        <div class="actions">
+          <button class="btn" id="copy-yaml" type="button">Copy the YAML</button>
+          <button class="btn" id="copy-url" type="button">Copy the address</button>
+          <button class="btn" id="save" type="button">Download the SVG</button>
+        </div>
+      </div>
+    </section>
+    <section id="cars" tabindex="-1">
+      <div class="brands" id="brands" role="group" aria-label="Brand"></div>
+      <h2 id="count" aria-live="polite">Loading the cars…</h2>
+      <div class="grid" id="grid"></div>
+      <button class="btn more" id="more" type="button" hidden>Show more cars</button>
+    </section>
+    <footer class="mute">
+      <span>Made by <a href="https://github.com/juju35">juju35</a>, see <a href="https://juju35.github.io/homeassistant-projects/">all projects</a>. A car is missing? <a href="https://github.com/juju35/vehicle-images/issues/new?template=model_request.yml">Request it</a>.</span>
+      <span>Not affiliated with the brands shown</span>
+    </footer>
+  </div>
+</main>
+<noscript><p class="wrap">This page needs JavaScript. The drawings are on <a href="https://github.com/juju35/vehicle-images">GitHub</a>.</p></noscript>
+</body>
+</html>
