@@ -1,0 +1,119 @@
+/* Same colours as juju35.github.io/homeassistant-projects */
+@font-face { font-family: Roboto; font-weight: 400; font-display: swap; src: url(fonts/roboto-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Roboto; font-weight: 500; font-display: swap; src: url(fonts/roboto-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Roboto; font-weight: 700; font-display: swap; src: url(fonts/roboto-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Roboto Mono"; font-weight: 400; font-display: swap; src: url(fonts/roboto-mono-latin-400-normal.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#e9ecef, #0a1226);
+  --card: light-dark(#ffffff, #131f3d);
+  --soft: light-dark(#f4f5f7, #1d2b50);
+  --field: light-dark(#ffffff, #24355f);
+  --ink: light-dark(#1c1e21, #eaf0fc);
+  --mute: light-dark(#5f646c, #bccae6);
+  --line: light-dark(#e1e4e8, #2b3c68);
+  --accent: light-dark(#2563eb, #6fa8f5);
+  --tint: light-dark(#e0e9fc, #20335c);
+  --tint-ink: light-dark(#1d4697, #b9d4fb);
+  --sky: light-dark(#aedafe, #0b1a44);
+  --head: light-dark(#062464, #ffffff);
+  --street: url(street-light.webp);
+  --street-phone: url(streetp-light.webp);
+  --ring: 0 0 0 2px var(--card), 0 0 0 4px var(--accent);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; --street: url(street-dark.webp); --street-phone: url(streetp-dark.webp); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --street: url(street-dark.webp); --street-phone: url(streetp-dark.webp); }
+  :root:not([data-theme="light"]) .on-light { display: none; }
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .on-dark { display: none; } }
+:root[data-theme="light"] .on-dark, :root[data-theme="dark"] .on-light { display: none; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 Roboto, "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p, pre { margin: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mute { color: var(--mute); }
+.wrap { width: min(1280px, 100%); margin: 0 auto; padding: 16px 40px 40px; display: flex; flex-direction: column; gap: 24px; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 2; padding: 10px 16px; border-radius: 20px; background: var(--card); color: var(--ink); transform: translateY(-160%); }
+.skip:focus { transform: none; }
+
+.bar { display: flex; align-items: center; gap: 24px; height: 60px; padding: 0 max(40px, calc(50% - 600px)); background: var(--sky); color: var(--head); }
+.bar a { color: inherit; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: auto; }
+.bar nav { display: flex; gap: 24px; font-weight: 500; line-height: 44px; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.github { width: 44px; height: 44px; display: grid; place-items: center; }
+
+.hero { padding: 26px 40px 0; background: var(--sky); color: var(--head); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.hero h1 { font-size: 40px; line-height: 1.2; }
+.hero p { font-size: 20px; line-height: 1.4; text-wrap: balance; }
+.search { width: 100%; max-width: 620px; height: 54px; margin-top: 14px; padding: 0 20px; border-radius: 27px; background: var(--field); color: var(--tint-ink); display: flex; align-items: center; gap: 12px; }
+.search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font-size: 16px; }
+.search input::placeholder { color: var(--mute); opacity: 1; }
+
+/* The street repeats sideways, for the widest screens */
+.street { position: relative; height: 400px; overflow: hidden; background: var(--sky) var(--street) center bottom / auto 100% repeat-x; }
+.car { position: absolute; left: 50%; bottom: 26px; width: 600px; height: 291px; margin-left: -300px; }
+.car::before { content: ""; position: absolute; inset: auto 8% 1%; height: 5%; border-radius: 50%; background: rgb(10 16 28 / .42); }
+.car:has(img[hidden])::before { display: none; }
+.car img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.missing { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); width: max-content; max-width: 88%; padding: 18px 20px; border-radius: 14px; background: var(--card); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.missing strong { font-size: 18px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.missing span { max-width: 40ch; color: var(--mute); }
+
+.btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--tint); color: var(--tint-ink); font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.btn:hover { background: color-mix(in srgb, var(--tint), var(--accent) 14%); }
+
+.card { padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; }
+.card h2 { font-size: 24px; line-height: 1.25; }
+.paints { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; padding: 3px; }
+.paints button { width: 44px; height: 44px; padding: 0; border: 1px solid #8a939c; border-radius: 50%; background: var(--c); cursor: pointer; }
+.paints button[aria-pressed="true"] { box-shadow: var(--ring); }
+.custom { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; width: fit-content; }
+.custom input { width: 44px; height: 38px; padding: 2px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; }
+pre { padding: 14px 16px; border-radius: 14px; background: var(--soft); font: 14px/1.6 "Roboto Mono", ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+#cars { display: flex; flex-direction: column; gap: 14px; outline: 0; }
+#cars h2 { margin-top: 6px; font-size: 20px; line-height: 1.25; }
+.brands { display: flex; flex-wrap: wrap; gap: 8px; }
+.brands button { flex: none; display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); font-size: 14px; font-weight: 500; cursor: pointer; }
+.brands button:has(i) { padding-left: 6px; }
+.brands button[aria-pressed="true"] { background: var(--tint); border-color: var(--tint-ink); color: var(--tint-ink); }
+/* One picture for every logo: 24 px each, --n is the place of the brand in it */
+.brands i { width: 32px; height: 32px; border-radius: 50%; background: #fff url(brands.webp) calc(4px - 24px * var(--n)) 4px / auto 24px no-repeat; clip-path: circle(16px); box-shadow: inset 0 0 0 4px #fff; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.grid button { min-width: 0; padding: 14px 6px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.grid button:hover { border-color: var(--accent); }
+.grid button[aria-pressed="true"] { box-shadow: var(--ring); }
+.grid img { width: min(196px, 92%); height: 95px; object-fit: contain; object-position: 50% 100%; }
+.grid b { font-weight: 500; line-height: 1.25; }
+.grid span { font-size: 13px; line-height: 1.2; color: var(--mute); }
+.more { align-self: center; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+footer a { color: var(--ink); font-weight: 500; }
+
+@media (max-width: 760px) {
+  .wrap { padding: 16px 16px 32px; gap: 16px; }
+  .bar { padding: 0 16px; }
+  .bar nav { display: none; }
+  .hero { padding: 14px 16px 0; }
+  .hero h1 { font-size: 28px; }
+  .hero p { font-size: 17px; }
+  .street { height: 350px; }
+  .car { bottom: 22px; width: min(370px, 96%); height: 180px; left: 0; right: 0; margin: 0 auto; }
+  .card { padding: 16px; grid-template-columns: minmax(0, 1fr); }
+  .actions .btn { flex-grow: 1; }
+  .brands { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 3px 16px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .grid img { height: 73px; }
+}
+@media (max-width: 480px) { .street { background-image: var(--street-phone); background-size: cover; } }
+@media (prefers-reduced-motion: no-preference) { .btn, .grid button { transition: background-color .2s, border-color .2s; } }

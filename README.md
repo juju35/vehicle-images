@@ -14,6 +14,8 @@ for Home Assistant.
   <img src="cars/tesla-model-3.svg" width="200" alt="Tesla Model 3">
 </p>
 
+**[Open the gallery](https://juju35.github.io/vehicle-images/)** to find a car, try its paints and copy it.
+
 ## Files
 
 | File | Address | Content |
