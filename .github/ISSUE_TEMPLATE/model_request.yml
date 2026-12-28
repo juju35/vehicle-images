@@ -1,0 +1,82 @@
+name: Model request
+description: Ask for a car that is not in the catalogue, with one or more photos
+title: "[Model] "
+labels: ["model request", "to validate"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check first that the car is not already in [cars.json](https://github.com/juju35/vehicle-images/blob/main/cars.json).
+        One request per model. It is reviewed before the car is drawn.
+  - type: input
+    id: brand
+    attributes:
+      label: Brand
+      placeholder: Renault
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: Espace VI
+    validations:
+      required: true
+  - type: input
+    id: years
+    attributes:
+      label: Model years
+      description: The year of your car, or the years this version was sold.
+      placeholder: 2023 to today
+    validations:
+      required: true
+  - type: dropdown
+    id: body
+    attributes:
+      label: Body
+      options:
+        - Hatchback
+        - Saloon
+        - Estate
+        - SUV
+        - Coupé
+        - Convertible
+        - MPV
+        - Van
+        - Pick-up
+        - Other
+    validations:
+      required: true
+  - type: upload
+    id: photos
+    attributes:
+      label: Photos
+      description: >-
+        One or more photos (PNG, JPEG or WebP, 10 MB each). A full side view is needed; the front and the rear help.
+        They are public: hide the number plate and anyone in the picture.
+    validations:
+      required: true
+      accept: ".png,.jpg,.jpeg,.webp"
+  - type: textarea
+    id: colors
+    attributes:
+      label: Colours
+      description: The manufacturer's paint names, with their hex code when you know it, one per line.
+      placeholder: |
+        Night blue metallic #1e3f6d
+        Pearl white metallic
+  - type: input
+    id: integration
+    attributes:
+      label: Model name in Home Assistant
+      description: The model shown on the device's page, so that the car can be suggested for it.
+      placeholder: Renault Espace VI
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before sending
+      options:
+        - label: This model is not in the catalogue, and no open request asks for it.
+          required: true
+        - label: I took these photos, or I have the right to share them, and they may be used as a reference for the drawing.
+          required: true
